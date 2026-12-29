@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light" data-accent="emerald">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আল-মারকাযুল ইসলামী আস-সালাফী | ওয়াকফ পোর্টাল</title>
+  <style>
+    :root {
+      --bg-canvas: #eef3ef;
+      --bg-card: #fdfbf6;
+      --text-primary: #142a22;
+      --text-secondary: #4e635b;
+      --border-subtle: rgba(180, 145, 58, 0.34);
+      --brand-primary: #0d4735;
+      --brand-secondary: #15644b;
+      --accent-gold: #c79c2d;
+      --accent-gold-light: #e5c368;
+      --shadow-luxury: 0 10px 26px -12px rgba(10, 52, 38, 0.22);
+    }
+    html[data-theme="dark"] {
+      --bg-canvas: #071b14;
+      --bg-card: #0e2b21;
+      --text-primary: #f5f2e9;
+      --text-secondary: #9bb5ac;
+      --border-subtle: rgba(201, 162, 39, 0.32);
+      --brand-primary: #0b4635;
+      --brand-secondary: #12614a;
+      --accent-gold: #d9b43a;
+      --accent-gold-light: #f0d77d;
+      --shadow-luxury: 0 10px 24px -10px rgba(0, 0, 0, 0.65);
+    }
+    html[data-accent="emerald"] { --accent-gold: #c79c2d; --accent-gold-light: #e5c368; --brand-primary: #0d4735; --brand-secondary: #15644b; }
+    html[data-accent="royal"]   { --accent-gold: #d4af37; --accent-gold-light: #f2d57e; --brand-primary: #0c1d3d; --brand-secondary: #153166; }
+    html[data-accent="bronze"]  { --accent-gold: #b87333; --accent-gold-light: #dfa067; --brand-primary: #241914; --brand-secondary: #3d2a22; }
+    html[data-accent="teal"]    { --accent-gold: #2bb3a3; --accent-gold-light: #71dcd0; --brand-primary: #06282a; --brand-secondary: #0b4549; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(199, 156, 45, 0.14), transparent 40%),
+        repeating-linear-gradient(45deg, rgba(13, 71, 53, 0.04) 0px, rgba(13, 71, 53, 0.04) 12px, transparent 12px, transparent 24px),
+        repeating-linear-gradient(-45deg, rgba(13, 71, 53, 0.04) 0px, rgba(13, 71, 53, 0.04) 12px, transparent 12px, transparent 24px);
+      color: var(--text-primary);
+      font-size: 13px;
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 10px 14px 28px; display: flex; flex-direction: column; gap: 10px; }
+    .card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 13px;
+      box-shadow: var(--shadow-luxury);
+    }
+
+    .bismillah-banner {
+      background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px 16px;
+      text-align: center;
+      border: 2px solid var(--accent-gold);
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.12);
+    }
+    .bismillah-ar { font-size: 26px; font-weight: 700; color: var(--accent-gold-light); line-height: 1.25; }
+    .bismillah-sub { font-size: 12px; color: rgba(255,255,255,0.92); }
+
+    .title-strip {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 14px; border-radius: 12px; border-color: var(--brand-primary);
+    }
+    .brand-left { display: flex; align-items: center; gap: 10px; }
+    .logo-box {
+      position: relative; width: 46px; height: 46px; border-radius: 8px;
+      border: 1.5px solid var(--accent-gold); background: #fff; overflow: hidden; cursor: pointer; flex-shrink: 0;
+    }
+    .logo-box img { width: 100%; height: 100%; object-fit: contain; padding: 2px; }
+    .logo-plus {
+      position: absolute; right: -2px; bottom: -2px; width: 16px; height: 16px; border-radius: 99px;
+      background: var(--brand-primary); color: var(--accent-gold-light); font-size: 11px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; border: 1px solid #fff;
+    }
+    .title-strip h1 { font-size: 20px; font-weight: 700; line-height: 1.15; }
+    .title-strip .sub { font-size: 12px; color: var(--text-secondary); }
+    .right-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; position: relative; }
+    .share-pill {
+      background: var(--brand-primary); color: var(--accent-gold-light);
+      padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      border: 1px solid var(--accent-gold);
+    }
+
+    .theme-pop {
+      display: none; position: absolute; right: 0; top: 115%; z-index: 60;
+      width: 178px; padding: 10px; border-radius: 12px;
+    }
+    .theme-pop.open { display: block; }
+    .dots { display: flex; gap: 7px; margin-top: 7px; }
+    .dot { width: 20px; height: 20px; border-radius: 99px; border: 2px solid #fff; cursor: pointer; box-shadow: 0 0 0 1px rgba(0,0,0,0.22); }
+
+    .prog-strip { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 760px) { .prog-strip { grid-template-columns: 190px 1fr; align-items: center; } }
+    .ring-row { display: flex; align-items: center; gap: 10px; }
+    .ring-wrap { position: relative; width: 58px; height: 58px; flex-shrink: 0; }
+    .ring-txt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--accent-gold); }
+    .kpi-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 560px) { .kpi-row { grid-template-columns: repeat(4, 1fr); } }
+    .kpi { border: 1px solid var(--border-subtle); border-radius: 10px; padding: 8px 10px; background: rgba(255,255,255,0.55); }
+    html[data-theme="dark"] .kpi { background: rgba(0,0,0,0.18); }
+    .kpi small { font-size: 10px; color: var(--text-secondary); display: block; }
+    .kpi strong { font-size: 14px; }
+    .bar-wrap { grid-column: 1 / -1; margin-top: 4px; }
+    .bar-bg { height: 8px; border-radius: 99px; background: rgba(128,128,128,0.2); overflow: hidden; }
+    .bar-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent-gold), var(--accent-gold-light)); transition: width 0.5s ease; }
+    .bar-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 5px; font-size: 12px; font-weight: 700; color: var(--brand-primary);
+    }
+    html[data-theme="dark"] .bar-meta { color: var(--accent-gold-light); }
+
+    .green { color: #0f7a43; }
+    html[data-theme="dark"] .green { color: #4ade80; }
+
+    .mid-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 820px) { .mid-grid { grid-template-columns: 1.05fr 1fr; } }
+
+    .row-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 9px; }
+    .row-head h2 { font-size: 14px; font-weight: 700; }
+    .muted { font-size: 11px; color: var(--text-secondary); }
+
+    .btn {
+      border: 1px solid var(--border-subtle); background: var(--bg-card); color: var(--text-primary);
+      border-radius: 8px; padding: 6px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .btn-gold { background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light)); color: #062c22; border: 1px solid rgba(0,0,0,0.12); font-weight: 700; }
+    .btn-brand { background: var(--brand-primary); color: var(--accent-gold-light); border: none; }
+    .btn-del { background: rgba(220,38,38,0.12); color: #dc2626; border: none; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; }
+
+    .gallery-wrap { position: relative; }
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .photo-slot {
+      position: relative; height: 118px; border-radius: 10px; overflow: hidden;
+      border: 1px solid var(--border-subtle); background: rgba(128,128,128,0.08);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .photo-slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .slot-x {
+      position: absolute; top: 6px; right: 6px; z-index: 3; width: 22px; height: 22px; border-radius: 99px;
+      border: none; background: rgba(0,0,0,0.58); color: #fff; font-size: 12px; cursor: pointer;
+    }
+    .slot-plus {
+      position: absolute; right: 6px; bottom: 6px; z-index: 3; width: 24px; height: 24px; border-radius: 99px;
+      border: none; background: var(--brand-primary); color: var(--accent-gold-light); font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    .corner-add-btn {
+      position: absolute; right: -6px; bottom: -6px; z-index: 6;
+      width: 32px; height: 32px; border-radius: 999px;
+      border: 1.5px solid var(--accent-gold);
+      background: var(--brand-primary); color: var(--accent-gold-light);
+      font-size: 19px; font-weight: 700; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; box-shadow: 0 6px 14px rgba(0,0,0,0.28);
+    }
+
+    .bank-box {
+      cursor: pointer; border: 1px solid var(--border-subtle); border-radius: 10px;
+      padding: 9px 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 8px; background: rgba(128,128,128,0.05);
+    }
+    .mfs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px; }
+    .mfs-card { cursor: pointer; border-radius: 10px; padding: 9px; color: #fff; }
+    .mfs-bkash  { background: linear-gradient(135deg, #b50954, #e2136e); }
+    .mfs-nagad  { background: linear-gradient(135deg, #c95800, #f7941d); }
+    .mfs-rocket { background: linear-gradient(135deg, #621c6e, #9b36ac); }
+    .mfs-top { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 12px; }
+    .mfs-num { font-size: 11px; font-weight: 700; margin-top: 5px; }
+    .copy-tag { font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 6px; background: rgba(255,255,255,0.22); color: #fff; }
+    .bank-box .copy-tag { background: var(--brand-primary); color: var(--accent-gold-light); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 12px; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid var(--border-subtle); text-align: left; }
+    th { color: var(--text-secondary); font-size: 11px; }
+    .serial-cell { width: 54px; font-weight: 700; color: var(--brand-primary); }
+    html[data-theme="dark"] .serial-cell { color: var(--accent-gold-light); }
+    .mini-bar { width: 56px; height: 6px; border-radius: 99px; background: rgba(128,128,128,0.2); overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 4px; }
+    .mini-bar > i { display: block; height: 100%; background: var(--accent-gold); }
+
+    .comm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+    .comm-item { cursor: pointer; background: var(--brand-primary); color: #fff; border-radius: 10px; padding: 8px 6px; border: 1px solid var(--accent-gold); }
+    .comm-item small { color: var(--accent-gold-light); display: block; font-size: 10px; }
+    .comm-item strong { font-size: 12px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 9px; margin-bottom: 10px; }
+    @media (min-width: 600px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
+    label { display: block; font-size: 11px; font-weight: 600; margin-bottom: 3px; }
+    input, select {
+      width: 100%; padding: 8px 10px; border-radius: 8px;
+      border: 1px solid var(--border-subtle); background: var(--bg-canvas); color: var(--text-primary); font-size: 12px;
+    }
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 90; }
+    .modal.open { display: flex; }
+    .modal-box { width: 100%; max-width: 390px; }
+    .hist-item { display: flex; justify-content: space-between; background: rgba(128,128,128,0.08); padding: 6px 8px; border-radius: 8px; font-size: 11px; margin-top: 5px; }
+    .toast {
+      position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
+      background: var(--brand-primary); color: #fff; border: 1px solid var(--accent-gold);
+      padding: 7px 14px; border-radius: 99px; font-size: 12px; z-index: 100; display: none;
+    }
+    .toast.show { display: block; }
+    .hidden { display: none !important; }
+    @media print { .no-print, .toast { display: none !important; } }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast">কপি হয়েছে</div>
+  <input id="photoFileInput" type="file" accept="image/*" class="hidden" />
+  <input id="logoFileInput" type="file" accept="image/*" class="hidden" />
+
+  <div class="wrap">
+    <div class="bismillah-banner">
+      <div class="bismillah-ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <div class="bismillah-sub">বিসমিল্লাহির রাহমানির রাহিম • সাদাকাহ জারিয়াহ প্রকল্প</div>
+    </div>
+
+    <header class="card title-strip">
+      <div class="brand-left">
+        <div class="logo-box" onclick="document.getElementById('logoFileInput').click()" title="লোগো পরিবর্তন করুন">
+          <img id="siteLogoImg" alt="লোগো" />
+          <span class="logo-plus no-print">+</span>
+        </div>
+        <div>
+          <h1>আল-মারকাযুল ইসলামী আস-সালাফী</h1>
+          <div class="sub">মসজিদ ও মাদ্রাসা কমপ্লেক্সি</div>
+        </div>
+      </div>
+
+      <div class="right-tools no-print">
+        <div class="share-pill">প্রতি ওয়াকফ শেয়ার: ১০,০০০ ৳ • মোট ১,০০০ টি</div>
+        <button class="btn" id="themeBtn">🎨 থিম</button>
+        <div id="themePop" class="card theme-pop">
+          <div class="row-head" style="margin-bottom:6px;">
+            <span style="font-weight:700;font-size:12px;">থিম ও কালার</span>
+            <button class="btn" id="closeThemeBtn" style="padding:1px 6px;">✕</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+            <button class="btn" onclick="setThemeMode('light')">লাইট</button>
+            <button class="btn" onclick="setThemeMode('dark')">ডার্ক</button>
+          </div>
+          <div class="dots">
+            <button class="dot" style="background:#0d4735" onclick="setAccent('emerald')" title="পান্না"></button>
+            <button class="dot" style="background:#0c1d3d" onclick="setAccent('royal')" title="রয়্যাল"></button>
+            <button class="dot" style="background:#241914" onclick="setAccent('bronze')" title="ব্রোঞ্জ"></button>
+            <button class="dot" style="background:#06282a" onclick="setAccent('teal')" title="টিল"></button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="mainView" style="display:flex;flex-direction:column;gap:10px;">
+      <section class="card prog-strip">
+        <div class="ring-row">
+          <div class="ring-wrap">
+            <svg width="58" height="58" viewBox="0 0 80 80" style="transform:rotate(-90deg)">
+              <circle cx="40" cy="40" r="33" fill="none" stroke="rgba(128,128,128,0.2)" stroke-width="8" />
+              <circle id="ringCircle" cx="40" cy="40" r="33" fill="none" stroke="#c79c2d" stroke-width="8" stroke-linecap="round" stroke-dasharray="207.345" stroke-dashoffset="207.345" />
+            </svg>
+            <div id="pctText" class="ring-txt">০%</div>
+          </div>
+          <div>
+            <div style="font-weight:700;font-size:13px;">ওয়াকফ ও KPI</div>
+            <div id="takenShares" class="muted">০ টি শেয়ার নেওয়া হয়েছে</div>
+          </div>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi"><small>মোট সংগৃহীত</small><strong id="totalPaid" class="green">০ ৳</strong></div>
+          <div class="kpi"><small>মোট দাতা</small><strong id="donorCount">০ জন</strong></div>
+          <div class="kpi"><small>লক্ষ্য</small><strong>১,০০,০০,০০০ ৳</strong></div>
+          <div class="kpi"><small>বাকি</small><strong id="remMoney">১,০০,০০,০০০ ৳</strong></div>
+        </div>
+
+        <div class="bar-wrap">
+          <div class="bar-bg"><div id="barFill" class="bar-fill"></div></div>
+          <div class="bar-meta">
+            <span id="barPctLabel">১৫.৪% সম্পন্ন হয়েছে</span>
+            <span id="barTargetLabel">লক্ষ্য: ১,০০,০০,০০০ ৳</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="mid-grid">
+        <div class="card">
+          <div class="row-head"><h2></h2><span class="muted"></span></div>
+          <div class="gallery-wrap">
+            <div id="galleryGrid" class="gallery"></div>
+            <button type="button" class="corner-add-btn no-print" onclick="addPhotoSlot()" title="নতুন ফটো যুক্ত করুন">+</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row-head"><h2>অনলাইন লেনদেন ও পেমেন্ট (ক্লিকে কপি)</h2></div>
+          <div class="bank-box" onclick="copyInfo('ইসলামী ব্যাংক', '20503010202008305', this)">
+            <div>
+              <div class="muted green" style="font-weight:700;">Islami Bank Bangladesh PLC • Khagrachari Branch</div>
+              <div style="font-weight:700;font-size:12px;">20503010202008305 <span class="muted">(Routing: 1254-60075)</span></div>
+            </div>
+            <span class="copy-tag">কপি</span>
+          </div>
+          <div class="mfs-grid">
+            <div class="mfs-card mfs-bkash" onclick="copyInfo('বিকাশ', '01739934479', this)">
+              <div class="mfs-top"><span>bKash</span><span class="copy-tag">কপি</span></div>
+              <div class="mfs-num">০১৭৩৯৯৩৪৪৭৯</div>
+            </div>
+            <div class="mfs-card mfs-nagad" onclick="copyInfo('নগদ', '01739934479', this)">
+              <div class="mfs-top"><span>নগদ</span><span class="copy-tag">কপি</span></div>
+              <div class="mfs-num">০১৭৩৯৯৩৪৪৭৯</div>
+            </div>
+            <div class="mfs-card mfs-rocket" onclick="copyInfo('রকেট', '01739934479', this)">
+              <div class="mfs-top"><span>রকেট</span><span class="copy-tag">কপি</span></div>
+              <div class="mfs-num">০১৭৩৯৯৩৪৪৭৯</div>
+            </div>
+          </div>
+          <div class="no-print" style="text-align:center;">
+            <button class="btn btn-gold" onclick="switchView('entry')">লেনদেনের তথ্য দিন / নতুন পেমেন্ট যুক্ত করুন →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="row-head">
+          <h2>দাতাদের তালিকা ও আংশিক জমা</h2>
+          <div style="display:flex;gap:6px;" class="no-print">
+            <input id="searchInput" type="text" placeholder="খুঁজুন..." style="width:135px;padding:5px 8px;" />
+            <button class="btn" onclick="window.print()">প্রিন্ট</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ক্রমিক</th><th>দাতা</th><th>প্রতিশ্রুত</th><th>জমা</th><th>হার</th><th>মাধ্যম</th>
+                <th style="text-align:right;" class="no-print">অ্যাকশন</th>
+              </tr>
+            </thead>
+            <tbody id="donorBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="card" style="display:flex;flex-direction:column;gap:8px;">
+        <div class="comm-grid">
+          <div class="comm-item" onclick="copyInfo('সভাপতি', '01631986723', this)"><small>সভাপতি</small><strong>01631986723</strong></div>
+          <div class="comm-item" onclick="copyInfo('সেক্রেটারী', '01647314739', this)"><small>সেক্রেটারী</small><strong>01647314739</strong></div>
+          <div class="comm-item" onclick="copyInfo('অর্থ সম্পাদক', '01739934479', this)"><small>অর্থ সম্পাদক</small><strong>01739934479</strong></div>
+        </div>
+        <div class="muted" style="text-align:center;">ফুলবাড়িযা ,ময়মনসিংহ</div>
+      </footer>
+    </main>
+
+    <section id="entryView" class="card hidden">
+      <div class="row-head">
+        <h2>নতুন পেমেন্ট / লেনদেনের তথ্য</h2>
+        <button class="btn" onclick="switchView('main')">← মূল পেজ</button>
+      </div>
+      <form id="entryForm">
+        <div class="form-grid">
+          <div><label>দাতার নাম *</label><input id="fName" type="text" required placeholder="যেমন: মো. আব্দুল্লাহ" /></div>
+          <div><label>ঠিকানা / মোবাইল</label><input id="fLoc" type="text" placeholder="যেমন: খাগড়াছড়ি" /></div>
+          <div><label>প্রতিশ্রুত টাকা (৳) *</label><input id="fPledge" type="number" min="1" value="1000" required /></div>
+          <div><label>এখনকার জমা (৳) *</label><input id="fPaid" type="number" min="1" required placeholder="যেমন: 150" /></div>
+          <div>
+            <label>মাধ্যম</label>
+            <select id="fMethod">
+              <option value="বিকাশ">বিকাশ</option>
+              <option value="নগদ">নগদ</option>
+              <option value="রকেট">রকেট</option>
+              <option value="ইসলামী ব্যাংক">ইসলামী ব্যাংক</option>
+              <option value="সরাসরি / নগদ">সরাসরি / নগদ</option>
+            </select>
+          </div>
+          <div><label>তারিখ</label><input id="fDate" type="date" required /></div>
+        </div>
+        <button class="btn btn-gold" type="submit">সংরক্ষণ করুন</button>
+      </form>
+    </section>
+  </div>
+
+  <div id="detailModal" class="modal no-print">
+    <div class="card modal-box">
+      <div class="row-head">
+        <h2 id="mName">বিবরণ</h2>
+        <button class="btn" onclick="closeModal()">✕</button>
+      </div>
+      <div id="mSummary" class="muted" style="color:var(--text-primary);font-size:12px;"></div>
+      <div id="mHistory" style="max-height:160px;overflow-y:auto;margin:8px 0;"></div>
+      <form id="addDepositForm" style="display:flex;gap:6px;">
+        <input id="mAmount" type="number" min="1" required placeholder="নতুন জমা (৳)" />
+        <button class="btn btn-gold" type="submit">যোগ</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://oinhiufginvhlllzefiz.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_Ysi8Pa9mCX28Z9vH3oD3Yg_YD1D3ywW";
+    const sb = window.supabase
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+      : null;
+
+    const TOTAL_SHARES = 1000, SHARE_PRICE = 10000, TARGET = TOTAL_SHARES * SHARE_PRICE;
+    const KEY_DONORS = "waqf_donors_v3", KEY_PHOTOS = "waqf_photos_v3", KEY_LOGO = "waqf_logo_v3";
+    const BN = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+    const toBn = (v) => String(v).replace(/\d/g, (d) => BN[d]);
+
+    const SHIELD_LOGO = "data:image/svg+xml," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140">
+        <rect width="120" height="140" fill="#ffffff"/>
+        <path d="M18 14 H102 V88 L60 128 L18 88 Z" fill="none" stroke="#0d6b3b" stroke-width="4.5" stroke-linejoin="round"/>
+        <text x="60" y="46" text-anchor="middle" font-family="serif" font-size="13.5" font-weight="700" fill="#0d6b3b">لا إله إلا الله</text>
+        <text x="60" y="66" text-anchor="middle" font-family="serif" font-size="13.5" font-weight="700" fill="#0d6b3b">محمد رسول الله</text>
+        <path d="M64 78 A14 14 0 1 0 74 98 A11.5 11.5 0 1 1 64 78 Z" fill="#0d6b3b"/>
+      </svg>
+    `);
+
+    function loadJSON(key, fb) { try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : fb; } catch (_) { return fb; } }
+    function saveJSON(key, v) {
+      try { localStorage.setItem(key, JSON.stringify(v)); } catch (_) {}
+      if (sb) {
+        sb.from("waqf_state").upsert({ key, value: v, updated_at: new Date().toISOString() }).then(({ error }) => {
+          if (error) console.error("Supabase save error:", error);
+        });
+      }
+    }
+
+    const logoImg = document.getElementById("siteLogoImg");
+    logoImg.src = loadJSON(KEY_LOGO, SHIELD_LOGO);
+    document.getElementById("logoFileInput").onchange = (e) => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { logoImg.src = r.result; saveJSON(KEY_LOGO, r.result); toast("লোগো আপডেট হয়েছে"); };
+      r.readAsDataURL(f); e.target.value = "";
+    };
+
+    let donors = loadJSON(KEY_DONORS, [
+      { id: 1, name: "মো. আব্দুল্লাহ আল মামুন", loc: "খাগড়াছড়ি", pledge: 1000, method: "বিকাশ", deposits: [{ amount: 100, method: "বিকাশ", date: "2026-12-10" }, { amount: 50, method: "নগদ", date: "2026-12-15" }] },
+      { id: 2, name: "পূর্ববর্তী সংগৃহীত ওয়াকফ", loc: "রসুলপুর", pledge: 1400000, method: "ইসলামী ব্যাংক", deposits: [{ amount: 1400000, method: "ইসলামী ব্যাংক", date: "2026-12-01" }] }
+    ]);
+    let photos = loadJSON(KEY_PHOTOS, [
+      { id: "p1", label: "ছবি ১", src: "" },
+      { id: "p2", label: "ছবি ২", src: "" }
+    ]);
+    let uploadId = null, modalDonorId = null;
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.classList.add("show");
+      clearTimeout(window._t); window._t = setTimeout(() => el.classList.remove("show"), 1700);
+    }
+    function copyInfo(label, value, el) {
+      navigator.clipboard?.writeText(value).catch(() => {});
+      const tag = el?.querySelector(".copy-tag");
+      if (tag) { const old = tag.textContent; tag.textContent = "কপি!"; setTimeout(() => tag.textContent = old, 1100); }
+      toast(label + " কপি হয়েছে");
+    }
+
+    const themePop = document.getElementById("themePop");
+    document.getElementById("themeBtn").onclick = (e) => { e.stopPropagation(); themePop.classList.toggle("open"); };
+    document.getElementById("closeThemeBtn").onclick = () => themePop.classList.remove("open");
+    document.addEventListener("click", (e) => { if (!themePop.contains(e.target) && e.target.id !== "themeBtn") themePop.classList.remove("open"); });
+    function setThemeMode(m) { document.documentElement.setAttribute("data-theme", m); saveJSON("waqf_mode", m); }
+    function setAccent(a) { document.documentElement.setAttribute("data-accent", a); saveJSON("waqf_accent", a); }
+
+    function switchView(v) {
+      document.getElementById("mainView").classList.toggle("hidden", v === "entry");
+      document.getElementById("entryView").classList.toggle("hidden", v !== "entry");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    const photoInput = document.getElementById("photoFileInput");
+    photoInput.onchange = (e) => {
+      const f = e.target.files && e.target.files[0]; if (!f || !uploadId) return;
+      const r = new FileReader();
+      r.onload = () => {
+        photos = photos.map((p) => p.id === uploadId ? { ...p, src: r.result } : p);
+        saveJSON(KEY_PHOTOS, photos); renderGallery(); toast("ফটো যুক্ত হয়েছে");
+      };
+      r.readAsDataURL(f); e.target.value = "";
+    };
+    function pickPhoto(id) { uploadId = id; photoInput.click(); }
+    function addPhotoSlot() {
+      const id = "p_" + Date.now();
+      photos.push({ id, label: "ছবি " + toBn(photos.length + 1), src: "" });
+      saveJSON(KEY_PHOTOS, photos); renderGallery(); pickPhoto(id);
+    }
+    function deletePhoto(id) {
+      photos = photos.filter((p) => p.id !== id);
+      saveJSON(KEY_PHOTOS, photos); renderGallery(); toast("ফটো মুছে ফেলা হয়েছে");
+    }
+    function renderGallery() {
+      document.getElementById("galleryGrid").innerHTML = photos.map((p) => `
+        <div class="photo-slot">
+          ${p.src ? `<img src="${p.src}" alt="${p.label}" />` : `<span class="muted">${p.label}</span>`}
+          <button type="button" class="slot-x no-print" onclick="deletePhoto('${p.id}')" title="মুছুন">×</button>
+          <button type="button" class="slot-plus no-print" onclick="pickPhoto('${p.id}')" title="বদলান">+</button>
+        </div>
+      `).join("");
+    }
+
+    const sumPaid = (d) => (d.deposits || []).reduce((s, x) => s + Number(x.amount || 0), 0);
+    function renderDashboard() {
+      const paid = donors.reduce((s, d) => s + sumPaid(d), 0);
+      const taken = paid / SHARE_PRICE;
+      const pct = Math.min(100, (paid / TARGET) * 100);
+      const remMoney = Math.max(0, TARGET - paid);
+      const c = 2 * Math.PI * 33;
+      document.getElementById("ringCircle").style.strokeDashoffset = c - (pct / 100) * c;
+      document.getElementById("barFill").style.width = pct + "%";
+      document.getElementById("pctText").textContent = toBn(pct.toFixed(1)) + "%";
+      document.getElementById("barPctLabel").textContent = toBn(pct.toFixed(1)) + "% সম্পন্ন হয়েছে";
+      document.getElementById("totalPaid").textContent = toBn(paid.toLocaleString("en-IN")) + " ৳";
+      document.getElementById("remMoney").textContent = toBn(remMoney.toLocaleString("en-IN")) + " ৳";
+      document.getElementById("takenShares").textContent = toBn(Number.isInteger(taken) ? taken : taken.toFixed(1)) + " টি শেয়ার নেওয়া হয়েছে";
+      document.getElementById("donorCount").textContent = toBn(donors.length) + " জন";
+      renderTable();
+    }
+
+    function renderTable() {
+      const q = (document.getElementById("searchInput").value || "").toLowerCase();
+      const rows = donors.filter((d) => d.name.toLowerCase().includes(q) || (d.loc || "").toLowerCase().includes(q));
+      const body = document.getElementById("donorBody");
+      if (!rows.length) { body.innerHTML = '<tr><td colspan="7" class="muted" style="text-align:center;padding:12px;">কোনো তথ্য নেই</td></tr>'; return; }
+      body.innerHTML = rows.map((d, idx) => {
+        const paid = sumPaid(d), pledge = Math.max(Number(d.pledge || paid), 1), pct = Math.min(100, Math.round((paid / pledge) * 100));
+        return `
+          <tr>
+            <td class="serial-cell">${toBn(idx + 1)}</td>
+            <td><strong>${d.name}</strong><div class="muted">${d.loc || ""}</div></td>
+            <td>${toBn(pledge.toLocaleString("en-IN"))} ৳</td>
+            <td class="green" style="font-weight:700;">${toBn(paid.toLocaleString("en-IN"))} ৳</td>
+            <td><span class="mini-bar"><i style="width:${pct}%"></i></span>${toBn(pct)}%</td>
+            <td>${d.method}</td>
+            <td style="text-align:right;white-space:nowrap;" class="no-print">
+              <button class="btn btn-brand" style="padding:4px 8px;font-size:11px;" onclick="openModal(${d.id})">জমা</button>
+              <button class="btn-del" onclick="removeDonor(${d.id})">মুছুন</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function removeDonor(id) { donors = donors.filter((d) => d.id !== id); saveJSON(KEY_DONORS, donors); renderDashboard(); toast("মুছে ফেলা হয়েছে"); }
+    function openModal(id) {
+      const d = donors.find((x) => x.id === id); if (!d) return;
+      modalDonorId = id;
+      const paid = sumPaid(d), pledge = Math.max(Number(d.pledge || paid), 1), pct = Math.min(100, Math.round((paid / pledge) * 100));
+      document.getElementById("mName").textContent = d.name;
+      document.getElementById("mSummary").textContent = `প্রতিশ্রুত: ${toBn(pledge.toLocaleString("en-IN"))} ৳ • জমা: ${toBn(paid.toLocaleString("en-IN"))} ৳ (${toBn(pct)}%)`;
+      document.getElementById("mHistory").innerHTML = (d.deposits || []).map((x) => `<div class="hist-item"><span>${x.date} • ${x.method}</span><strong>${toBn(Number(x.amount).toLocaleString("en-IN"))} ৳</strong></div>`).join("");
+      document.getElementById("detailModal").classList.add("open");
+    }
+    function closeModal() { document.getElementById("detailModal").classList.remove("open"); modalDonorId = null; }
+
+    document.getElementById("addDepositForm").onsubmit = (e) => {
+      e.preventDefault();
+      const amt = Number(document.getElementById("mAmount").value); if (!amt || !modalDonorId) return;
+      donors = donors.map((d) => d.id === modalDonorId ? { ...d, deposits: [...(d.deposits || []), { amount: amt, method: d.method, date: new Date().toISOString().slice(0, 10) }] } : d);
+      saveJSON(KEY_DONORS, donors); document.getElementById("mAmount").value = "";
+      renderDashboard(); openModal(modalDonorId); toast("জমা যুক্ত হয়েছে");
+    };
+
+    document.getElementById("entryForm").onsubmit = (e) => {
+      e.preventDefault();
+      const name = document.getElementById("fName").value.trim(), loc = document.getElementById("fLoc").value.trim();
+      const pledge = Number(document.getElementById("fPledge").value), paid = Number(document.getElementById("fPaid").value);
+      const method = document.getElementById("fMethod").value, date = document.getElementById("fDate").value;
+      donors.unshift({ id: Date.now(), name, loc, pledge: Math.max(pledge, paid), method, deposits: [{ amount: paid, method, date }] });
+      saveJSON(KEY_DONORS, donors); e.target.reset(); document.getElementById("fDate").valueAsDate = new Date();
+      renderDashboard(); switchView("main"); toast("সংরক্ষিত হয়েছে");
+    };
+
+    async function syncFromSupabase() {
+      if (!sb) return;
+      const { data, error } = await sb.from("waqf_state").select("key,value");
+      if (error || !data || !data.length) return;
+      const map = Object.fromEntries(data.map((r) => [r.key, r.value]));
+      if (Array.isArray(map[KEY_DONORS])) { donors = map[KEY_DONORS]; localStorage.setItem(KEY_DONORS, JSON.stringify(donors)); }
+      if (Array.isArray(map[KEY_PHOTOS])) { photos = map[KEY_PHOTOS]; localStorage.setItem(KEY_PHOTOS, JSON.stringify(photos)); }
+      if (typeof map[KEY_LOGO] === "string") { logoImg.src = map[KEY_LOGO]; localStorage.setItem(KEY_LOGO, JSON.stringify(map[KEY_LOGO])); }
+      if (map.waqf_mode) document.documentElement.setAttribute("data-theme", map.waqf_mode);
+      if (map.waqf_accent) document.documentElement.setAttribute("data-accent", map.waqf_accent);
+      renderGallery(); renderDashboard();
+    }
+
+    document.getElementById("searchInput").oninput = renderTable;
+    document.getElementById("fDate").valueAsDate = new Date();
+    setThemeMode(loadJSON("waqf_mode", "light"));
+    setAccent(loadJSON("waqf_accent", "emerald"));
+    renderGallery(); renderDashboard();
+    syncFromSupabase();
+  </script>
+</body>
+</html>
